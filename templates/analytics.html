@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - SmartHire</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-top">
+            <a href="{{ url_for('dashboard') }}" class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="SmartHire Logo" class="logo-img">
+            </a>
+            <label class="theme-switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('apply') }}">Add Application</a></li>
+            <li><a href="{{ url_for('my_applications') }}">My Applications</a></li>
+            <li><a href="{{ url_for('analytics') }}" class="active">Analytics</a></li>
+        </ul>
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <div class="top-header">
+            <div>
+                <h1>Analytics Overview</h1>
+                <p>Insights from your job applications, {{ username }}</p>
+            </div>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>Total Applications</h3>
+                <h2>{{ total_applications }}</h2>
+            </div>
+            <div class="metric-card">
+                <h3>Status Types</h3>
+                <h2>{{ status_labels|length }}</h2>
+            </div>
+            <div class="metric-card">
+                <h3>Industries</h3>
+                <h2>{{ industry_labels|length }}</h2>
+            </div>
+            <div class="metric-card">
+                <h3>Companies</h3>
+                <h2>{{ company_labels|length }}</h2>
+            </div>
+        </div>
+
+        {% if total_applications == 0 %}
+        <div class="empty-state">
+            <div class="empty-icon">📊</div>
+            <h2>No data yet</h2>
+            <p>Start adding applications to see your analytics here.</p>
+            <a href="{{ url_for('apply') }}" class="empty-btn">Add Your First Application</a>
+        </div>
+
+        {% else %}
+
+        <!-- Charts Row 1: Status + Industry -->
+        <div class="chart-grid">
+
+            <div class="chart-card">
+                <h2>Applications by Status</h2>
+                <canvas id="statusChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Applications by Industry</h2>
+                <canvas id="industryChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- Charts Row 2: Company + Timeline -->
+        <div class="chart-grid" style="margin-bottom: 2rem;">
+
+            <div class="chart-card">
+                <h2>Top Companies Applied</h2>
+                <canvas id="companyChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Applications Over Time</h2>
+                <canvas id="timelineChart"></canvas>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+</div>
+
+<script>
+/* =========================
+   Theme Toggle
+========================= */
+const themeToggle = document.getElementById('theme-toggle');
+
+if(localStorage.getItem("theme") === "light"){
+    document.body.classList.remove("dark-mode");
+    themeToggle.checked = false;
+} else {
+    document.body.classList.add("dark-mode");
+    themeToggle.checked = true;
+}
+
+themeToggle.addEventListener('change', () => {
+    document.body.classList.toggle('dark-mode');
+    localStorage.setItem("theme",
+        document.body.classList.contains("dark-mode") ? "dark" : "light"
+    );
+});
+
+/* =========================
+   Chart Data from Flask
+========================= */
+const statusLabels  = {{ status_labels | tojson | safe }};
+const statusValues  = {{ status_values | tojson | safe }};
+const industryLabels= {{ industry_labels | tojson | safe }};
+const industryValues= {{ industry_values | tojson | safe }};
+const companyLabels = {{ company_labels | tojson | safe }};
+const companyValues = {{ company_values | tojson | safe }};
+const timelineLabels= {{ timeline_labels | tojson | safe }};
+const timelineValues= {{ timeline_values | tojson | safe }};
+
+const palette = [
+    '#4f46e5','#6366f1','#8b5cf6','#06b6d4',
+    '#10b981','#f59e0b','#ef4444','#22c55e'
+];
+
+/* =========================
+   Status Chart — Doughnut
+========================= */
+if(statusLabels.length){
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: statusLabels,
+            datasets: [{
+                data: statusValues,
+                backgroundColor: palette,
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+}
+
+/* =========================
+   Industry Chart — Horizontal Bar
+========================= */
+if(industryLabels.length){
+    new Chart(document.getElementById('industryChart'), {
+        type: 'bar',
+        data: {
+            labels: industryLabels,
+            datasets: [{
+                label: 'Applications',
+                data: industryValues,
+                backgroundColor: '#4f46e5',
+                borderRadius: 8
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+}
+
+/* =========================
+   Company Chart — Bar
+========================= */
+if(companyLabels.length){
+    new Chart(document.getElementById('companyChart'), {
+        type: 'bar',
+        data: {
+            labels: companyLabels,
+            datasets: [{
+                label: 'Applications',
+                data: companyValues,
+                backgroundColor: palette,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+}
+
+/* =========================
+   Timeline Chart — Line
+========================= */
+if(timelineLabels.length){
+    new Chart(document.getElementById('timelineChart'), {
+        type: 'line',
+        data: {
+            labels: timelineLabels,
+            datasets: [{
+                label: 'Applications',
+                data: timelineValues,
+                borderColor: '#4f46e5',
+                backgroundColor: 'rgba(79,70,229,0.1)',
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#4f46e5',
+                pointRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+}
+</script>
+
+</body>
+</html>

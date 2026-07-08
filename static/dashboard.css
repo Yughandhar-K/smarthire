@@ -1,0 +1,681 @@
+/* =========================
+   Global Styles
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#f5f7fb;
+    color:#111827;
+}
+
+/* =========================
+   Dashboard Layout
+========================= */
+
+.dashboard{
+    display:flex;
+    min-height:100vh;
+}
+
+/* =========================
+   Sidebar
+========================= */
+
+.sidebar{
+    width:280px;
+    background:#111827;
+    color:white;
+    padding:2rem 1.5rem;
+    position:fixed;
+    height:100vh;
+}
+
+.sidebar h2{
+    font-size:1.8rem;
+    margin-bottom:3rem;
+    color:#6366f1;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin-bottom:1.2rem;
+}
+
+.sidebar ul li a{
+    text-decoration:none;
+    color:#d1d5db;
+    display:block;
+    padding:0.9rem 1rem;
+    border-radius:10px;
+    transition:0.3s ease;
+}
+
+.sidebar ul li a:hover{
+    background:#1f2937;
+    color:white;
+}
+
+/* =========================
+   Main Content
+========================= */
+
+.main-content{
+    margin-left:280px;
+    flex:1;
+    padding:2rem;
+}
+
+/* =========================
+   Top Header
+========================= */
+
+.top-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:2rem;
+}
+
+.top-header h1{
+    font-size:2rem;
+}
+
+.theme-btn{
+    border:none;
+    background:#4f46e5;
+    color:white;
+    padding:0.8rem 1.2rem;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* =========================
+   Metric Cards
+========================= */
+
+.metrics-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1.5rem;
+    margin-bottom:2rem;
+}
+
+.metric-card{
+    background:white;
+    padding:2rem;
+    border-radius:18px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.08);
+}
+
+.metric-card h3{
+    color:#6b7280;
+    margin-bottom:0.8rem;
+    font-size:1rem;
+}
+
+.metric-card h2{
+    font-size:2.3rem;
+    color:#4f46e5;
+}
+
+/* =========================
+   Chart Cards
+========================= */
+
+.chart-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1.5rem;
+    margin-bottom:2rem;
+}
+
+.chart-card{
+    background:white;
+    padding:1.5rem;
+    border-radius:18px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+.chart-card h2{
+    margin-bottom:1rem;
+    font-size:1.2rem;
+}
+
+/* =========================
+   Table Section
+========================= */
+
+.table-card{
+    background:white;
+    padding:1.5rem;
+    border-radius:18px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+    overflow-x:auto;
+}
+
+.table-card h2{
+    margin-bottom:1rem;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#f3f4f6;
+}
+
+th,td{
+    padding:1rem;
+    text-align:left;
+}
+
+tbody tr{
+    border-bottom:1px solid #e5e7eb;
+}
+
+/* =========================
+   Dark Mode
+========================= */
+
+body.dark-mode{
+    background:#111827;
+    color:white;
+}
+
+body.dark-mode .metric-card,
+body.dark-mode .chart-card,
+body.dark-mode .table-card{
+    background:#1f2937;
+    color:white;
+}
+
+body.dark-mode thead{
+    background:#374151;
+}
+
+body.dark-mode tbody tr{
+    border-color:#374151;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media(max-width:992px){
+
+    .chart-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .sidebar{
+        display:none;
+    }
+
+    .main-content{
+        margin-left:0;
+    }
+
+}
+
+/* =========================
+   Sidebar Top
+========================= */
+
+.sidebar-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:3rem;
+}
+
+.sidebar-top h2{
+    margin:0;
+    font-size:1.8rem;
+    color:#6366f1;
+}
+
+/* =========================
+   Logout Button
+========================= */
+
+.logout-btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    padding:0.9rem 1rem;
+    border-radius:10px;
+    background:#ef4444;
+    color:white !important;
+    text-decoration:none;
+    transition:0.3s ease;
+    margin-top:auto;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+}
+
+/* =========================
+   Minimal Theme Toggle
+========================= */
+.theme-switch{
+    margin-left:auto;
+}
+
+.theme-switch{
+    position:relative;
+    display:inline-block;
+    width:46px;
+    height:24px;
+}
+
+.theme-switch input{
+    opacity:0;
+    width:0;
+    height:0;
+}
+
+.slider{
+    position:absolute;
+    cursor:pointer;
+    inset:0;
+    background:#374151;
+    transition:.4s;
+    border-radius:50px;
+}
+
+.slider:before{
+    position:absolute;
+    content:"";
+    height:18px;
+    width:18px;
+    left:3px;
+    bottom:3px;
+    background:white;
+    transition:.4s;
+    border-radius:50%;
+}
+
+input:checked + .slider{
+    background:#4f46e5;
+}
+
+input:checked + .slider:before{
+    transform:translateX(22px);
+}
+
+/* =========================
+   Active Sidebar Link
+========================= */
+
+.sidebar ul li a.active{
+    background:#4f46e5;
+    color:white;
+}
+
+/* =========================
+   Metric Hover Effect
+========================= */
+
+.metric-card{
+    background:white;
+    padding:2rem;
+    border-radius:18px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+    transition:0.3s ease;
+}
+
+.metric-card:hover{
+    transform:translateY(-5px);
+}
+
+/* =========================
+   Custom Scrollbar
+========================= */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111827;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#4f46e5;
+    border-radius:10px;
+}
+
+/* Page Fade Animation */
+
+.main-content{
+    animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    text-decoration:none;
+}
+
+.logo-img{
+    height:45px;
+    width:auto;
+    display:block;
+}
+
+.sidebar-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:2.5rem;
+    gap:10px;
+}
+.logo{
+    display:flex;
+    align-items:center;
+    text-decoration:none;
+}
+
+.logo-img{
+    height:70px;
+    width:auto;
+    object-fit:contain;
+}
+
+.status-form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+}
+
+.status-select{
+
+    padding:10px;
+
+    border-radius:10px;
+
+    border:none;
+
+    outline:none;
+
+    background:#1f2937;
+
+    color:white;
+
+    font-size:0.95rem;
+}
+
+.update-btn{
+
+    padding:8px 12px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#4f46e5;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:0.3s ease;
+}
+
+.update-btn:hover{
+
+    background:#4338ca;
+}
+
+/* =========================
+   Status Badges
+========================= */
+
+.status-badge{
+
+    display:inline-block;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:0.85rem;
+
+    font-weight:600;
+
+    color:white;
+}
+
+/* Applied */
+.applied{
+    background:#3b82f6;
+}
+
+/* Under Review */
+.under-review{
+    background:#8b5cf6;
+}
+
+/* Interview Scheduled */
+.interview-scheduled{
+    background:#f59e0b;
+}
+
+/* Assessment Scheduled */
+.assessment-scheduled{
+    background:#06b6d4;
+}
+
+/* Offer Received */
+.offer-received{
+    background:#10b981;
+}
+
+/* Accepted */
+.accepted{
+    background:#22c55e;
+}
+
+/* Rejected */
+.rejected{
+    background:#ef4444;
+}
+
+/* =========================
+   Search & Filters
+========================= */
+
+.filter-bar{
+
+    display:flex;
+
+    gap:16px;
+
+    margin-bottom:24px;
+
+    flex-wrap:wrap;
+}
+
+.filter-bar input,
+.filter-bar select{
+
+    padding:12px 14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#1f2937;
+
+    color:white;
+
+    outline:none;
+
+    min-width:220px;
+
+    font-size:0.95rem;
+}
+
+.app-row{
+    transition:0.3s ease;
+}
+
+.app-row:hover{
+    background:rgba(99,102,241,0.08);
+}
+
+a/* =========================
+   Flash Messages
+========================= */
+
+.flash {
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.flash-success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.flash-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+body.dark-mode .flash-success {
+    background: #14532d;
+    color: #86efac;
+    border-color: #166534;
+}
+
+body.dark-mode .flash-error {
+    background: #450a0a;
+    color: #fca5a5;
+    border-color: #991b1b;
+}
+
+/* =========================
+   Empty State
+========================= */
+
+.empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    margin-top: 2rem;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.empty-state h2 {
+    font-size: 1.6rem;
+    color: #111827;
+    margin-bottom: 0.8rem;
+}
+
+.empty-state p {
+    color: #6b7280;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.empty-btn {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    background: #4f46e5;
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.empty-btn:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+}
+
+body.dark-mode .empty-state {
+    background: #1f2937;
+}
+
+body.dark-mode .empty-state h2 {
+    color: white;
+}
+
+/* =========================
+   Add New Button (top header)
+========================= */
+
+.add-btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: #4f46e5;
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.add-btn:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   Filter bar dark mode fix
+========================= */
+
+body:not(.dark-mode) .filter-bar input,
+body:not(.dark-mode) .filter-bar select {
+    background: #f3f4f6;
+    color: #111827;
+    border: 1px solid #d1d5db;
+}

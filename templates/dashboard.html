@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicant Dashboard - SmartHire</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-top">
+            <a href="{{ url_for('dashboard') }}" class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="SmartHire Logo" class="logo-img">
+            </a>
+            <label class="theme-switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}" class="active">Dashboard</a></li>
+            <li><a href="{{ url_for('apply') }}">Add Application</a></li>
+            <li><a href="{{ url_for('my_applications') }}">My Applications</a></li>
+            <li><a href="{{ url_for('analytics') }}">Analytics</a></li>
+        </ul>
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <div class="top-header">
+            <div>
+                <h1>Welcome, {{ username }} 👋</h1>
+                <p>Your job application dashboard</p>
+            </div>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>Total Applications</h3>
+                <h2 id="totalApps">0</h2>
+            </div>
+            <div class="metric-card">
+                <h3>Industries</h3>
+                <h2 id="industryCount">0</h2>
+            </div>
+            <div class="metric-card">
+                <h3>Locations</h3>
+                <h2 id="locationCount">0</h2>
+            </div>
+            <div class="metric-card">
+                <h3>Companies</h3>
+                <h2 id="companyCount">0</h2>
+            </div>
+        </div>
+
+        {% if apps|length == 0 %}
+        <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h2>No applications yet</h2>
+            <p>Start tracking your job applications to see insights here.</p>
+            <a href="{{ url_for('apply') }}" class="empty-btn">Add Your First Application</a>
+        </div>
+
+        {% else %}
+
+        <!-- Charts -->
+        <div class="chart-grid">
+            <div class="chart-card">
+                <h2>Applications by Industry</h2>
+                <canvas id="industryChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>Applications by Status</h2>
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="chart-card" style="margin-bottom:2rem;">
+            <h2>Applications Over Time</h2>
+            <canvas id="timelineChart"></canvas>
+        </div>
+
+        <!-- Table -->
+        <div class="table-card">
+            <h2>Recent Applications</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Location</th>
+                        <th>Industry</th>
+                        <th>Status</th>
+                        <th>Applied On</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in apps %}
+                    <tr class="app-row">
+                        <td>{{ app.job_title }}</td>
+                        <td>{{ app.company }}</td>
+                        <td>{{ app.location }}</td>
+                        <td>{{ app.industry }}</td>
+                        <td>
+                            <span class="status-badge {{ app.status|lower|replace(' ', '-') }}">
+                                {{ app.status }}
+                            </span>
+                        </td>
+                        <td>{{ app.applied_on }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% endif %}
+
+    </main>
+</div>
+
+<script>
+const apps = {{ apps | tojson | safe }};
+
+/* =========================
+   Theme Toggle
+========================= */
+const themeToggle = document.getElementById('theme-toggle');
+
+if(localStorage.getItem("theme") === "light"){
+    document.body.classList.remove("dark-mode");
+    themeToggle.checked = false;
+} else {
+    document.body.classList.add("dark-mode");
+    themeToggle.checked = true;
+}
+
+themeToggle.addEventListener('change', () => {
+    document.body.classList.toggle('dark-mode');
+    localStorage.setItem("theme",
+        document.body.classList.contains("dark-mode") ? "dark" : "light"
+    );
+});
+
+/* =========================
+   Metrics
+========================= */
+document.getElementById('totalApps').textContent = apps.length;
+
+document.getElementById('industryCount').textContent =
+    [...new Set(apps.map(a => a.industry).filter(Boolean))].length;
+
+document.getElementById('locationCount').textContent =
+    [...new Set(apps.map(a => a.location).filter(Boolean))].length;
+
+document.getElementById('companyCount').textContent =
+    [...new Set(apps.map(a => a.company).filter(Boolean))].length;
+
+/* =========================
+   Industry Chart
+========================= */
+const industryCounts = {};
+apps.forEach(a => {
+    if(a.industry) industryCounts[a.industry] = (industryCounts[a.industry] || 0) + 1;
+});
+
+if(Object.keys(industryCounts).length){
+    new Chart(document.getElementById('industryChart'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys(industryCounts),
+            datasets: [{
+                label: 'Applications',
+                data: Object.values(industryCounts),
+                backgroundColor: '#4f46e5',
+                borderRadius: 8
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+}
+
+/* =========================
+   Status Chart
+========================= */
+const statusCounts = {};
+apps.forEach(a => {
+    if(a.status) statusCounts[a.status] = (statusCounts[a.status] || 0) + 1;
+});
+
+if(Object.keys(statusCounts).length){
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: Object.keys(statusCounts),
+            datasets: [{
+                data: Object.values(statusCounts),
+                backgroundColor: ['#4f46e5','#6366f1','#8b5cf6','#06b6d4','#10b981','#f59e0b','#ef4444'],
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+}
+
+/* =========================
+   Timeline Chart
+========================= */
+const dateCounts = {};
+apps.forEach(a => {
+    if(a.applied_on){
+        const month = a.applied_on.substring(0,7);
+        dateCounts[month] = (dateCounts[month] || 0) + 1;
+    }
+});
+
+const sortedDates  = Object.keys(dateCounts).sort();
+const sortedCounts = sortedDates.map(d => dateCounts[d]);
+
+if(sortedDates.length){
+    new Chart(document.getElementById('timelineChart'), {
+        type: 'line',
+        data: {
+            labels: sortedDates,
+            datasets: [{
+                label: 'Applications',
+                data: sortedCounts,
+                borderColor: '#4f46e5',
+                backgroundColor: 'rgba(79,70,229,0.1)',
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#4f46e5',
+                pointRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+        }
+    });
+}
+</script>
+
+</body>
+</html>

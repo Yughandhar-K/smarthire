@@ -1,0 +1,136 @@
+/* =========================
+   Global Styles
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#f5f7fb;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:2rem;
+}
+
+/* =========================
+   Apply Page
+========================= */
+
+.apply-page{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* =========================
+   Card
+========================= */
+
+.apply-card{
+    width:100%;
+    max-width:650px;
+    background:white;
+    padding:3rem;
+    border-radius:24px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+    animation:fadeIn 0.5s ease;
+}
+
+/* =========================
+   Header
+========================= */
+
+.apply-header{
+    margin-bottom:2rem;
+}
+
+.apply-header h1{
+    font-size:2rem;
+    color:#111827;
+    margin-bottom:0.8rem;
+}
+
+.apply-header p{
+    color:#6b7280;
+    line-height:1.6;
+}
+
+/* =========================
+   Form
+========================= */
+
+.form-group{
+    margin-bottom:1.5rem;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:0.7rem;
+    font-weight:600;
+    color:#111827;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:1rem;
+    border:1px solid #d1d5db;
+    border-radius:14px;
+    font-size:1rem;
+    transition:0.3s ease;
+    background:white;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    outline:none;
+    border-color:#4f46e5;
+    box-shadow:0 0 0 4px rgba(79,70,229,0.1);
+}
+
+/* =========================
+   Button
+========================= */
+
+.apply-btn{
+    width:100%;
+    padding:1rem;
+    border:none;
+    border-radius:14px;
+    background:#4f46e5;
+    color:white;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+.apply-btn:hover{
+    background:#4338ca;
+    transform:translateY(-2px);
+}
+
+/* =========================
+   Animation
+========================= */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}

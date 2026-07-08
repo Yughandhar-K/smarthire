@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - SmartHire</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-top">
+            <a href="{{ url_for('dashboard') }}" class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="SmartHire Logo" class="logo-img">
+            </a>
+            <label class="theme-switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('apply') }}">Add Application</a></li>
+            <li><a href="{{ url_for('my_applications') }}" class="active">My Applications</a></li>
+            <li><a href="{{ url_for('analytics') }}">Analytics</a></li>
+        </ul>
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="top-header">
+            <div>
+                <h1>My Applications</h1>
+                <p>Track and manage all your job applications</p>
+            </div>
+            <a href="{{ url_for('apply') }}" class="add-btn">+ Add New</a>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Search Bar -->
+        <div class="filter-bar" style="margin-bottom: 1.5rem;">
+            <input type="text" id="searchInput" placeholder="Search by job title, company...">
+            <select id="statusFilter">
+                <option value="">All Status</option>
+                <option value="Applied">Applied</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Interview Scheduled">Interview Scheduled</option>
+                <option value="Assessment Scheduled">Assessment Scheduled</option>
+                <option value="Offer Received">Offer Received</option>
+                <option value="Accepted">Accepted</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </div>
+
+        {% if applications|length == 0 %}
+        <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h2>No applications yet</h2>
+            <p>Start tracking your job applications to see them here.</p>
+            <a href="{{ url_for('apply') }}" class="empty-btn">Add Your First Application</a>
+        </div>
+
+        {% else %}
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Location</th>
+                        <th>Industry</th>
+                        <th>Status</th>
+                        <th>Applied On</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                    <tr class="app-row">
+                        <td>{{ loop.index }}</td>
+                        <td>{{ app.job_title }}</td>
+                        <td>{{ app.company }}</td>
+                        <td>{{ app.location }}</td>
+                        <td>{{ app.industry }}</td>
+                        <td>
+                            <span class="status-badge {{ app.status|lower|replace(' ', '-') }}">
+                                {{ app.status }}
+                            </span>
+                        </td>
+                        <td>{{ app.applied_on.strftime('%d %b %Y') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% endif %}
+
+    </main>
+</div>
+
+<script>
+/* Theme Toggle */
+const themeToggle = document.getElementById("theme-toggle");
+if(localStorage.getItem("theme") === "light"){
+    document.body.classList.remove("dark-mode");
+    themeToggle.checked = false;
+} else {
+    document.body.classList.add("dark-mode");
+    themeToggle.checked = true;
+}
+themeToggle.addEventListener("change", () => {
+    document.body.classList.toggle("dark-mode");
+    localStorage.setItem("theme",
+        document.body.classList.contains("dark-mode") ? "dark" : "light"
+    );
+});
+
+/* Search & Filter */
+const searchInput  = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
+const rows         = document.querySelectorAll(".app-row");
+
+function filterRows(){
+    const search = searchInput.value.toLowerCase();
+    const status = statusFilter.value.toLowerCase();
+    rows.forEach(row => {
+        const text       = row.innerText.toLowerCase();
+        const matchSearch = text.includes(search);
+        const matchStatus = status === "" || text.includes(status);
+        row.style.display = (matchSearch && matchStatus) ? "" : "none";
+    });
+}
+
+searchInput.addEventListener("keyup", filterRows);
+statusFilter.addEventListener("change", filterRows);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHire - Smart Recruitment Analytics Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">SmartHire</div>
+        <div class="nav-links">
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="register-btn">Register</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Smart Recruitment<br>Analytics Platform</h1>
+            <p>
+                AI-powered recruitment platform with analytics dashboard,
+                smart job matching, and real-time applicant tracking —
+                built for applicants and recruiters alike.
+            </p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('register') }}" class="primary-btn">Get Started Free</a>
+                <a href="{{ url_for('login') }}" class="secondary-btn">Login</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="stat-card">
+            <h2>500+</h2>
+            <p>Applications Processed</p>
+        </div>
+        <div class="stat-card">
+            <h2>120+</h2>
+            <p>Partner Companies</p>
+        </div>
+        <div class="stat-card">
+            <h2>95%</h2>
+            <p>Matching Accuracy</p>
+        </div>
+        <div class="stat-card">
+            <h2>7</h2>
+            <p>Application Statuses</p>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="feature-card">
+            <h3>📊 Analytics Dashboard</h3>
+            <p>
+                Visualize hiring trends, application statuses, and
+                recruitment insights with interactive Chart.js dashboards.
+            </p>
+        </div>
+        <div class="feature-card">
+            <h3>📋 Smart Application Tracking</h3>
+            <p>
+                Manage applications with real-time status updates
+                across 7 stages — from Applied to Accepted.
+            </p>
+        </div>
+        <div class="feature-card">
+            <h3>🏢 Recruiter Dashboard</h3>
+            <p>
+                Recruiters get a full view of all applicants, with
+                filtering, search, and one-click status updates.
+            </p>
+        </div>
+        <div class="feature-card">
+            <h3>🌙 Dark Mode</h3>
+            <p>
+                Built-in dark mode toggle across all dashboard pages
+                for a comfortable experience day or night.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 SmartHire Analytics Platform — Built for Andhra University MCA Program</p>
+    </footer>
+
+</body>
+</html>
